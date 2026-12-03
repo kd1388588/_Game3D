@@ -7,6 +7,7 @@
 #include "EnemyState.h"
 #include "../../Effect/EffectPlayer.h"
 #include "../../../Utility/StageSettings.h"
+#include "../../../Utility/LOD/Kd/KdLOD.h"
 
 namespace
 {

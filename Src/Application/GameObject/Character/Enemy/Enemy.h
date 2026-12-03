@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "../Base/BaseChara.h"
 #include "../../../Utility/StageSettings.h"
+#include "../../../Utility/LOD/Kd/KdLOD.h"
 
 class Player;
 class EnemyState;
@@ -141,6 +142,8 @@ private:
 
 	std::shared_ptr<EnemyState>		m_state = nullptr;
 	std::weak_ptr<Player>			m_wpTarget;
+
+	
 
 	bool							m_isBoss = false;
 	bool							m_isMidBoss = false;
