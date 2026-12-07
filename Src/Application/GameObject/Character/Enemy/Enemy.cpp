@@ -110,6 +110,7 @@ void Enemy::Init()
 
 	// モデル・アニメーション（現在はボスもザコも同じものを使用）
 	m_model->SetModelData(kModelDir + "Base/Rampage.gltf");
+	m_lod.Attach(m_model->GetData(), kModelDir + "Base/Rampage.gltf");
 	LoadAnimations
 	({
 		{ "Idle",	kModelDir + "Animation/Idle/Idle/Idle.gltf" },
@@ -164,6 +165,14 @@ void Enemy::Init()
 void Enemy::PostUpdate()
 {
 	BaseChara::PostUpdate();
+	auto player = m_wpTarget.lock();
+	if (!player)
+	{
+		m_lod.SelectDistance(-1.0f);
+		return;
+	}
+	Math::Vector3 dir = m_pos - player->GetPos();
+	m_lod.SelectDistance(dir.Length());
 }
 
 void Enemy::Update()
@@ -229,7 +238,15 @@ void Enemy::GenerateDepthMapFromLight()
 	// 影：DrawLit と同じモデルを、光から見た深度に描く
 	if (m_model)
 	{
-		KdShaderManager::Instance().m_StandardShader.DrawModel(*m_model, GetShakenWorld());
+		KdShaderManager::Instance().m_StandardShader.
+			DrawModel
+			(
+				*m_model,
+				GetShakenWorld(), 
+				kWhiteColor, 
+				Math::Vector3::Zero, 
+				&m_lod
+			);
 	}
 }
 
@@ -258,7 +275,14 @@ void Enemy::DrawLit()
 		float limPow = basePow + (kHitFlashPow - basePow) * flash;
 		shader.SetLimLight(limColor, limPow);
 
-		shader.DrawModel(*m_model, GetShakenWorld());
+		shader.DrawModel
+		(
+			*m_model,
+			GetShakenWorld(),
+			kWhiteColor,
+			Math::Vector3::Zero,
+			&m_lod
+		);
 	}
 }
 
@@ -575,7 +599,7 @@ void Enemy::OnDamage(int damage, bool isCritical)
 	m_framesSinceHit = 0;
 
 	// のけぞるか（攻撃中のスーパーアーマーは、ATB の技を受けている時・ブレイク中だけ破れる）
-	bool isFlinch = (!StageSettings::Instance().GetBattle().normalAttackStun)|| !m_isSuperArmor || m_stunTimer > 0 || IsBroken();
+	bool isFlinch = (!StageSettings::Instance().GetBattle().normalAttackStun) || !m_isSuperArmor || m_stunTimer > 0 || IsBroken();
 
 	// 光る・揺れる・ノックバック（倒した一撃でも出す。倒れながら少し後ろへすべる）
 	StartHitReaction(isCritical, isFlinch || m_hp <= 0);
@@ -746,7 +770,7 @@ void Enemy::AttackHitNear(bool isCritical)
 
 	auto enemy = std::dynamic_pointer_cast<Enemy>(shared_from_this());
 
-	if (player->Parry(isRight,enemy))
+	if (player->Parry(isRight, enemy))
 	{
 		m_isParried = true;
 		return;

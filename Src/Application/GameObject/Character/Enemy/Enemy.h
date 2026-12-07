@@ -143,8 +143,6 @@ private:
 	std::shared_ptr<EnemyState>		m_state = nullptr;
 	std::weak_ptr<Player>			m_wpTarget;
 
-	
-
 	bool							m_isBoss = false;
 	bool							m_isMidBoss = false;
 	float							m_rotY = 0.0f;			// Y軸回転角度（ラジアン）
@@ -183,4 +181,7 @@ private:
 
 	// パリィ関連
 	bool							m_isParried = false;
+
+	// LOD関連
+	lod::kd::Instance				m_lod;
 };
