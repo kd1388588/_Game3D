@@ -233,6 +233,7 @@ private:
 	void DrawPlayerEditor();
 	void DrawLivePlayerEditor();	// 今のプレイヤー（HP・ATB を直接変える）
 	void DrawLiveEnemyEditor();		// 今いる敵の一覧（HP・ブレイクを直接変える）
+	void DrawLiveFountainEditor();	// 今の噴水の状態（使用フラグを直接変える）
 
 	Fog			m_fog;
 	GroundMist	m_groundMist;

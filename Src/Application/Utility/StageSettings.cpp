@@ -11,6 +11,8 @@
 #include "../GameObject/Character/Player/Player.h"
 #include "../GameObject/Character/Player/PlayerParamManager.h"
 
+#include "../GameObject/Stage/Object/HealFountain/HealFountain.h"
+
 namespace
 {
 	using json = nlohmann::json;
@@ -801,5 +803,39 @@ void StageSettings::DrawLiveEnemyEditor()
 			ImGui::TreePop();
 		}
 		ImGui::PopID();
+	}
+}
+
+void StageSettings::DrawLiveFountainEditor()
+{
+	if (!ImGui::CollapsingHeader(U8("噴水の状態"))) return;
+
+	auto fountain = [&]() -> std::shared_ptr<HealFountain>
+		{
+			for (auto& obj : SceneManager::Instance().GetObjList())
+			{
+				if (auto h = std::dynamic_pointer_cast<HealFountain>(obj)) return h;
+			}
+			return nullptr;
+		}();
+
+	if (!fountain)
+	{
+		ImGui::TextDisabled(U8("泉が存在しない"));
+		return;
+	}
+
+	if (fountain->IsUsed())
+	{
+		ImGui::TextDisabled(U8("使用済"));
+		if (ImGui::Button(U8("リセット")))
+		{
+			fountain->DebugHealGage();
+		}
+
+	}
+	else
+	{
+		ImGui::TextDisabled(U8("未使用"));
 	}
 }
