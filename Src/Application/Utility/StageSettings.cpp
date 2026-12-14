@@ -400,6 +400,7 @@ void StageSettings::DrawEditor()
 		{
 			DrawFogEditor();
 			DrawGroundMistEditor();
+			DrawLiveFountainEditor();
 			ImGui::EndTabItem();
 		}
 		if (ImGui::BeginTabItem("UI"))
