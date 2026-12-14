@@ -73,6 +73,7 @@ void HealFountain::DebugHealGage()
 {
 	if (m_state != State::Used) return;
 	m_state = State::Active;
+	m_waterLevel = 1.0f;
 }
 
 void HealFountain::Update()
