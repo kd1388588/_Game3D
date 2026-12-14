@@ -18,8 +18,12 @@ HealFountain（泉の小部屋の回復の泉）
   ・ConsumeUsed：使われた直後の 1 回だけ true を返し、GameScene がメッセージを出す
   ・石の器はステージのモデル（Tools/MakeCastleStage.py の build_fountain）。画像は Tools/MakeKeyTexture.py
 
+  ・デバッグ：使った泉を、もう一度使える状態に戻せる（DebugHealGage。使った時だけ、状態を Active・水の量を 1 に戻す）。
+    F8 の Object Editor の「Stage」タブ →「噴水の状態」→「リセット」
+
 ■ 追加・変更の記録
   ・2026-11-12：新しく作った
   ・2026-11-12：水らしく作り直した（水面・きらめき・流れ落ちる水・波紋）
   ・2026-11-12：使った後に水が引いて干からびるようにした（水の量 m_waterLevel を 1 → 0 に減らし、
                 水面の高さ・大きさ、流れ落ちる水の太さ・明るさにかける。波紋は出さない）
+  ・2026-12-14：デバッグで、使った泉をもう一度使えるようにした（Object Editor の Stage タブ）
